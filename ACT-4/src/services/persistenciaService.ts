@@ -1,10 +1,10 @@
 import { writeFile, readFile } from 'fs/promises';
 import { join } from 'path';
-
+ 
 export class PersistenciaService {
     private rutaProductos = join(process.cwd(), 'src/data/productos.json');
     private rutaClientes = join(process.cwd(), 'src/data/clientes.json');
-
+ 
     async guardarProductos(datos: any[]): Promise<void> {
         try {
             for (const p of datos) {
@@ -19,7 +19,7 @@ export class PersistenciaService {
             throw error;
         }
     }
-
+ 
     async leerProductos(): Promise<any[]> {
         try {
             const contenido = await readFile(this.rutaProductos, 'utf-8');
@@ -33,7 +33,7 @@ export class PersistenciaService {
             return [];
         }
     }
-
+ 
     async guardarClientes(datos: any[]): Promise<void> {
         try {
             for (const c of datos) {
@@ -48,7 +48,7 @@ export class PersistenciaService {
             throw error;
         }
     }
-
+ 
     async leerClientes(): Promise<any[]> {
         try {
             const contenido = await readFile(this.rutaClientes, 'utf-8');
